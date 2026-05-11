@@ -12,17 +12,22 @@
 | 项目 | 值 |
 |:-----|:----|
 | 分支 | `main` |
-| 已提交 | 2个commit |
-| 待推送 | 2个commit |
-| 已追踪文件 | 17个 |
+| 已提交 | 4个commit |
+| 待推送 | 1个commit（785da2f） |
+| 版本标签 | v2.0, v2.1 |
+| 已追踪文件 | 19个 |
 | 远程仓库 | `origin → https://github.com/wrxcreateaworld/SHR_mortality.git` |
 
 ## 提交历史
 
 ```
+785da2f chore: 更新.gitignore添加.minimax目录 + 创建版本标签v2.0/v2.1
+fa2c026 docs: 添加Git版本管理说明 — 提交格式+版本映射+推送指引
 7fec430 feat: 初始化项目 v2.1 — Xu 2025 复现系统
 27d8b9c chore: add .gitignore for NHANES project
 ```
+
+---
 
 ## 如何推送
 
@@ -30,7 +35,7 @@
 
 ```bash
 cd /Volumes/寻找研究方向/研究方向02
-git push -u origin main
+git push -u origin main --tags
 ```
 
 系统会提示输入GitHub凭据。输入用户名和Personal Access Token即可。
@@ -69,8 +74,8 @@ git push -u origin main
 | v1.1 | （历史） | safe修复 |
 | v1.2 | （历史） | 5周期验证 |
 | v1.3-v1.4 | （历史） | Cox趋势+差距报告 |
-| **v2.0** | **（Git初始版本）** | **8周期本地加载** |
-| **v2.1** | **7fec430** | **变量映射复核+3个修复** |
+| **v2.0** | **785da2f（tag）** | **8周期本地加载（Git初始版本）** |
+| **v2.1** | **785da2f（tag）** | **变量映射复核+3个修复** |
 | v2.2 | 未来 | — |
 
 ### .gitignore 规则
@@ -83,9 +88,30 @@ git push -u origin main
 - `__pycache__/` — Python缓存
 - `.RData` / `.Rhistory` — R环境文件
 - `.DS_Store` — macOS系统文件
+- `.minimax/` — AI工具临时文件
 
 **保留跟踪**：
 - `.md` 文档文件
 - `.R` 脚本文件
 - `.pptx` 演示文件（大小适中）
 - `.gitignore` 本身
+
+---
+
+## 版本标签管理
+
+### 查看标签
+```bash
+git tag -l
+```
+
+### 创建标签
+```bash
+git tag -a v2.2 -m "v2.2: 描述变化内容"
+```
+
+### 推送标签
+```bash
+git push origin --tags    # 推送所有标签
+git push origin v2.2      # 推送指定标签
+```
