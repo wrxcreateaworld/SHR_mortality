@@ -1,0 +1,27 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large data files - don't commit raw NHANES data
+*.rds
+*.xpt
+*.dat
+*.csv
+
+# PPTX - binary but small enough, keep
+# Keep .md and .R files
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# R environment
+.RData
+.Rhistory
+.Renviron
+
+# Temporary
+*.tmp
+*~
